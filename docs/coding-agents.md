@@ -9,7 +9,9 @@ composer, live tool activity, approvals in the thread, their slash commands, and
 
 Each agent needs, on this computer:
 
-1. **Its command installed**: `claude` (Claude Code) or `codex` (Codex CLI).
+1. **Its command installed**: `claude` (Claude Code) or `codex` (Codex CLI). Kyllene also finds commands
+   installed with `npm install -g` under nvm (`~/.nvm/versions/node/*/bin`), even though only a terminal puts
+   that folder on PATH.
 2. **Its own sign-in**: run `claude` or `codex` once in a terminal and log in.
 3. **A signed-in Hermes provider** for it: Anthropic for Claude Code, ChatGPT/Codex for Codex. Connect it in
    [Hermes › Models & providers](hermes.md#models--providers).

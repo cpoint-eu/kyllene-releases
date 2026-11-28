@@ -177,6 +177,9 @@ Hermes' logs: the file (`agent.log`, gateway…), minimum level, one part of Her
   models can fail.
 - **Computer**: machine, CPU, memory, disk, uptime, Python.
 
+On Windows **Update** closes Kyllene: Hermes cannot be updated while Kyllene runs, so a small script updates it
+and starts Kyllene again (a few minutes); the bell then says whether it worked.
+
 **Update**, **Doctor** and **Restart gateway** run one at a time, with a live log. When you close the window while one
 runs and open it again, it shows that action and its log; another one cannot start until it ends. The same holds for
 **Update Hermes and Kyllene** in Kyllene's update window: while Hermes management runs an action, it says so and points here.

@@ -179,7 +179,7 @@ Hermes' logs: the file (`agent.log`, gateway…), minimum level, one part of Her
 
 **Update**, **Doctor** and **Restart gateway** run one at a time, with a live log. When you close the window while one
 runs and open it again, it shows that action and its log; another one cannot start until it ends. The same holds for
-**Update Hermes** in Kyllene's update window: while Hermes management runs an action, it says so and points here.
+**Update Hermes and Kyllene** in Kyllene's update window: while Hermes management runs an action, it says so and points here.
 
 **Open in a new window** in the header of the *System* tab (or `Ctrl+K` › *Hermes › System in a new window…*) moves
 the tab into a window of its own, for example to watch a long update. The *System* tab in the main window then only

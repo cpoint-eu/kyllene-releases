@@ -280,7 +280,16 @@ capture](quick-capture.md).
 
 The Kyllene version, the Hermes versions this release was tested with (and the oldest one it supports) next to the
 Hermes you have, and **Check for updates**. Kyllene checks by itself shortly after start and once a day; a new
-version opens a window with *What's new* and **Update and restart**. A build from source code does not update itself.
+version opens a window with *What's new* and **Update and restart**. When your Hermes is older than the one the new
+version was tested with, the window offers **Update Hermes and Kyllene** instead: it runs the Hermes update (this
+restarts the gateway, so running conversations and agents are interrupted) and then installs Kyllene. **Only
+Kyllene** stays available while your Hermes is new enough for it; when it is older than the oldest Hermes the new
+version supports, Kyllene can only be updated together with Hermes. `hermes update` always brings the newest stable
+Hermes, so you may end up a little above the tested version; Kyllene then checks itself as after any Hermes update.
+On Windows Kyllene closes for this: Hermes cannot be updated while Kyllene runs. A small script then updates
+Hermes, Windows asks for the administrator's OK, the new Kyllene installs and starts by itself (a few minutes). If
+a step fails, the next start says so in the bell; the details are in `%LOCALAPPDATA%\kyllene\handoff.log`.
+A build from source code does not update itself.
 
 ## The status bar
 

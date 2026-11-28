@@ -416,7 +416,7 @@ its log.
 
 | Feature | What it is for | Where |
 |---|---|---|
-| Updates | Kyllene checks once a day; a new version opens *What's new* and *Update and restart*. A `.deb` / `.rpm` install asks for your password; on Windows the `.msi` update asks for the administrator's OK, then Kyllene closes, updates and starts again. | Top menu › Help › *Check for updates*, palette *Check for updates* (in the released app) |
+| Updates | Kyllene checks once a day; a new version opens *What's new* and *Update and restart*. With a Hermes older than the version was tested with it offers *Update Hermes and Kyllene* (Hermes first, then Kyllene; *Only Kyllene* beside it while your Hermes is new enough). A `.deb` / `.rpm` install asks for your password; on Windows the `.msi` update asks for the administrator's OK, then Kyllene closes, updates and starts again. | Top menu › Help › *Check for updates*, palette *Check for updates* (in the released app) |
 | Documentation and What's new | These guides and the release notes of every version; the help can move into its own window. | Top menu › Help, palette *Help › Documentation* / *Help › What's new* |
 | Report a bug, suggest an improvement | Forms on GitHub. | Top menu › Help, palette *Help › Report a bug* / *Help › Suggest an improvement* |
 | About | Version and the Hermes versions it was tested with. | Top menu › Help › *About*, palette *About* ([Settings › About](settings.md#about)) |

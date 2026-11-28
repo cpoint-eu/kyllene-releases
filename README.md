@@ -199,7 +199,8 @@ through it: it checks Hermes, connects a model, creates your first project and e
 
 Kyllene **updates itself**: when a new version is out it shows what is new and offers *Update and restart*.
 Every release is signed and tied to the Hermes versions it was tested with, so an update never lands on a Hermes it
-cannot work with.
+cannot work with. When your Hermes is older than the one the release was tested with, the same window offers
+*Update Hermes and Kyllene*: one click updates Hermes first, then Kyllene.
 
 <details>
 <summary>Other options: a specific version, manual download, .deb / .rpm, uninstall</summary>

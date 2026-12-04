@@ -43,7 +43,7 @@ were looking for.
 | Dictation does nothing on the first try | Dictation needs a speech model once: Kyllene offers to download it (the smaller one dictates faster); change it later in [Settings › Speech to text](settings.md#speech-to-text). |
 | Kanban cards stay in *Ready* | The Hermes gateway is not running; the board header says *tasks will not run*. Start it (`hermes gateway`) with Kanban dispatch enabled. See [Kanban](kanban.md#boards). |
 | A widget from another computer does not run | Its code waits for your approval on this computer: [Sync between computers](sync.md#widgets-from-other-computers). |
-| Something broke after a Hermes update | Kyllene checks itself after every Hermes update and tells you what does not work; until a new Kyllene is out you can go back to the Hermes version it was tested with (named in the release notes and in [Settings › About](settings.md#about)). |
+| Something broke after a Hermes update | Kyllene checks itself after every Hermes update and tells you what does not work; until a new Kyllene is out you can go back to the Hermes version it was tested with (named in the release notes and in [Settings › About](settings.md#about)). After a Kyllene update it checks again by itself: a result from the previous version shows greyed out in Hermes › *System* as *checked by another Kyllene version … checking again*, not as broken. |
 
 ### Windows (beta)
 
@@ -52,7 +52,7 @@ were looking for.
 | *Windows protected your PC* when you open the `.msi` | SmartScreen warns because the installer is not code-signed yet. Click **More info** → **Run anyway**. Download the `.msi` only from the [latest release](https://github.com/cpoint-eu/kyllene-releases/releases/latest). |
 | The install or an update asks for the administrator's OK | On purpose: Kyllene installs for all users of the PC. An update from the app closes Kyllene, updates it and starts it again by itself; refusing the prompt cancels the update. |
 | *Hermes Agent is missing* | Click **Install Hermes Agent**: the official installer puts Hermes into `%LOCALAPPDATA%\hermes` without administrator rights and brings its own Git and Python; it can take up to about 15 minutes. |
-| Something broke after a Hermes update | On Windows Kyllene does not check itself after a Hermes update yet (on Linux it does). Go back to the Hermes version named in the [release notes](https://github.com/cpoint-eu/kyllene-releases/releases) and [report it](https://github.com/cpoint-eu/kyllene-releases/issues/new?template=bug.yml). |
+| Something broke after a Hermes update | Kyllene checks itself after a Hermes update on Windows too (Hermes › *System*, row *Kyllene check*). Until a new Kyllene is out, go back to the Hermes version named in the [release notes](https://github.com/cpoint-eu/kyllene-releases/releases) and [report it](https://github.com/cpoint-eu/kyllene-releases/issues/new?template=bug.yml). A check started from inside another program's terminal cannot start Hermes' gateway on Windows; that part is then only a warning. |
 | Dictation, coding agents, sync, the pet or Kanban behave oddly | These are less tested on Windows. Please [report it](https://github.com/cpoint-eu/kyllene-releases/issues/new?template=bug.yml) with your Windows version and the logs from `%APPDATA%\kyllene\logs`. |
 | Uninstall | Settings › Apps › Kyllene. Hermes in `%LOCALAPPDATA%\hermes` and your data in `%APPDATA%\kyllene` stay; delete those folders yourself only if you want everything gone. |
 

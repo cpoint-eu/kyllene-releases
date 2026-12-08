@@ -41,7 +41,10 @@ live and render tables, Mermaid diagrams, charts and syntax-highlighted code.
 | Copy | Copy one code block, the whole conversation, or the n-th answer. | *copy* on a code block; palette *Conversation: copy as Markdown*; `/copy` |
 | Undo file changes | Put files an answer changed back the way they were (Hermes' checkpoints, kept 7 days). | *Undo file changes* under an answer that changed files |
 | Diagrams | Edit a Mermaid diagram from an answer as a draggable canvas or as Excalidraw and save it into the project. | *edit & save* on a diagram; keys: [shortcuts › Diagram](shortcuts.md#diagram-canvas) |
-| Conversation details | Context window used (with a breakdown: system prompt, tools, skills, memory…), tokens, cache hits, cost at API prices, speed, compressions, running sub-agents, time since the last answer, folder and git branch. | The bar under the message box; click any value for *Conversation details* |
+| Conversation details | Context window used (with a breakdown: system prompt, tools, skills, memory…), tokens, cache hits, prompt cache, cost at API prices, speed, compressions, running sub-agents, time since the last answer, folder and git branch. | The bar under the message box; click any value for *Conversation details* |
+| Prompt cache | Whether the provider still keeps this conversation's prompt cached: live with the time left (a message sent before then is cheaper and faster) or *cold* (the next message re-processes the whole prompt). The same figure as Hermes' `/usage`. | The bar under the message box; *Conversation details* › *Prompt cache* |
+| Loops (`/loop`) | Hermes' `/loop` repeats a prompt in the conversation. The bar shows the countdown to the next run (*first run in* with `--later`), the runs so far (`n/m` with `--times`, ∞ with `--forever`) or the state: *running*, *waiting for the goal*, *loop paused*, *loop finished*; hover for the schedule and the reason it paused or finished. Pause, resume or stop it right there. | The bar under the message box; palette *Pause the loop* / *Resume the loop* / *Stop the loop (/loop stop)* / *Clear the finished loop* (shown while the conversation has a loop) |
+| Muted chats | A messaging chat muted with Hermes' `/mute` (Hermes does not reply there until `/mute` is sent again, or until the set time) is marked *muted* in the conversation lists, on its tab and in its header. | Automatic, on [Gateway](#servers-and-gateway) threads |
 | Context and compression | See what fills the context and compress the conversation when it gets long. | ⋯ *Conversation tools* › *Context and compression…*, palette *Conversation: context and compression* |
 | Export | Save the conversation as Markdown, HTML or PDF. | ⋯ *Conversation tools* › *Save as …*, palette *Conversation: save as Markdown* / *Conversation: save as HTML* / *Conversation: save as PDF* |
 | Hand over | A handoff document for a person or another AI: asks who it is for and what to include. | ⋯ *Conversation tools* › *Hand over (/handover)*, palette *Conversation: hand over (/handover)* |
@@ -130,6 +133,8 @@ Let a conversation continue by itself later, even with the app closed (while the
 | Model picker | Every model of every provider Hermes knows: favourites first, then the detailed choice with search, description, price, context window, capabilities and benchmark classes. | Model chip under the message box, palette *Switch model of this conversation* |
 | Thinking | How hard the model thinks, per conversation. | Thinking chip next to the model |
 | Defaults | The model for new conversations, backup models, the provider per model maker. | [Settings › Models](settings.md#models), palette *Settings › Models*; providers: [Hermes › Models & providers](hermes.md#models--providers) |
+| Check backup models | Hermes checks every backup model: is its provider set up, with a login or key? Optionally one short test request per model shows whether it really answers. A verdict per model. | Settings › Models › *Check backup models*, palette *Settings › Models › Check backup models* |
+| Subagent models | How delegated sub-agents get their model: one for all, or routes by model or by profile. | [Hermes › Models & providers › *Subagents*](hermes.md#models--providers), palette *Hermes › Models & providers › Subagents* |
 | Limits | Plan limits of the current provider (session, week) with the time to reset. | Bottom of the left menu (*Limits · provider*); click for models and providers |
 
 ## Windows and layout
@@ -207,7 +212,7 @@ Keyboard in the top menu: [shortcuts › Top menu](shortcuts.md#top-menu-work--a
 | Overview | A dashboard of cards: tokens, value at API prices, conversations, finished tasks, usage over time, by model, running and recent work, Kanban, cost breakdown, limits. Pick the period (7, 30, 90 days; daily or weekly) and *All devices*. | Left menu › *Overview*, Top menu › Widgets › *Overview*, palette *Overview (dashboard)* |
 | Tabs | *Today*, *Summary*, *Costs*, *Agents* (table per agent), *Projects* (table per project + Kanban), *Timeline*. | Tabs at the top of the Overview |
 | Today | What waits for you (approvals, questions, reviews, blocked cards), what is in progress (tasklist items, Kanban cards), last night's scheduled jobs, plus calendar and tasks widgets. | Overview › *Today* |
-| Timeline | What Hermes, your agents, coding agents, cron jobs, Kanban runs (and servers, n8n) did, with the cost of each entry; filter by agent, provider, project, day or range. | Overview › *Timeline*, palette *Timeline: what Hermes did* |
+| Timeline | What Hermes, your agents, coding agents, cron jobs, Kanban runs (and servers, n8n) did, with the cost of each entry; filter by agent, provider, project, day or range. A cron job that is running has *Stop* under its row. | Overview › *Timeline*, palette *Timeline: what Hermes did* |
 | Cards as widgets | Each card is a widget: show one in its own window or add it elsewhere. | Overview › *Edit* (hide, reorder, resize, *Add widget*), palette *Widget: Tokens* (one command per card, *Widget: name*) |
 
 ## Projects
@@ -255,8 +260,12 @@ Hand work to agents as cards; they run in the background, ask when stuck, and yo
 | Categories | Fold agents into categories in the menus; drag a category header to reorder. | *Categories…* on an agent |
 | Rooms | A named room with 2–6 agents: everyone answers your message and they may discuss; `@name` addresses one. | Left menu › *Rooms*, palette *Agent rooms* / *New room* |
 | Quick room | Just pick agents and write; keep it as a named room later. | Top menu › Agents › Rooms › *Quick room*, palette *Quick room* |
+| Room purpose and notes | What the room is for and shared notes (decisions, links, rules) every agent in the room gets with every message. | The notes button in the room's header (shows / hides the panel; *Edit* there), the room's *Edit room* › *Purpose & notes*, palette *Room: purpose and notes* (in an open room; own shortcut in [Settings › Shortcuts](settings.md#shortcuts)) |
+| Who answers | Who answers a message that addresses no agent: *Everyone*, a *Lead bot* that decides whom to hand it to, or the *Automatic router* (Hermes picks from the message). `@name` and `@all` always apply. | *Edit room* › *Who answers*, palette *Room: who answers* (in an open room; own shortcut in [Settings › Shortcuts](settings.md#shortcuts)) |
+| Cron jobs in a room | A scheduled job can post its result into a room, as one message labelled *Cron: job name*; the agents answer only when it @mentions them. | [Hermes › Cron jobs](hermes.md#cron-jobs) › *Deliver to* › *Room* |
 | Agent calls | Which agent asked which, and what. | Top menu › Agents › *Agent calls* |
 | Delegated agents | When Hermes delegates work to sub-agents, each shows as a card in the thread with its state, tools and result; send it a message while it runs. Its progress can move into its own window and keeps updating there. | In the thread; *Open in a new window* in the agent's progress dialog |
+| Continue a delegated agent | Talk on with a sub-agent that already finished, as long as Hermes still keeps it: the *Subagents* list marks it *can be continued* and says when it was *last active*; its answer comes back into the conversation. | The agent's progress dialog › *Continue the conversation with the agent…* › *Continue* |
 
 ## Coding agents
 
@@ -397,10 +406,11 @@ The **Hermes** window manages Hermes itself without a terminal. Guide: [Manage H
 |---|---|---|
 | Skills, Download skills | *Hermes › Skills*, *Hermes › Download skills* | [Skills](hermes.md#skills) |
 | MCP servers | *Hermes › MCP servers* | [MCP servers](hermes.md#mcp-servers) |
-| Plugins | *Hermes › Plugins* | [Plugins](hermes.md#plugins) |
-| Cron jobs | *Hermes › Cron jobs*, *Hermes › New cron job from a template* | [Cron jobs](hermes.md#cron-jobs) |
+| Plugins | *Hermes › Plugins*, *Plugin settings* | [Plugins](hermes.md#plugins) |
+| Cron jobs | *Hermes › Cron jobs*, *Hermes › New cron job from a template*, *Cron results* | [Cron jobs](hermes.md#cron-jobs) · [Cron results](hermes.md#cron-results) |
 | Profiles | *Hermes › Profiles*, *Hermes › New profile (wizard)*, *Hermes › Import profile*, *Hermes › Export profile* | [Profiles](hermes.md#profiles) |
-| Models & providers | *Hermes › Models & providers* | [Models & providers](hermes.md#models--providers) |
+| Models & providers | *Hermes › Models & providers*, *Hermes › Models & providers › Subagents* | [Models & providers](hermes.md#models--providers) |
+| Password vault | *Hermes › Password vault* | [Password vault](hermes.md#password-vault) |
 | Keys, Memory, Logs, System, Config | *Hermes › Keys*, *Hermes › Memory*, *Hermes › Logs*, *Hermes › System*, *Hermes › System in a new window…*, *Hermes › Config* | [Keys](hermes.md#keys) · [Memory](hermes.md#memory) · [Logs](hermes.md#logs) · [System](hermes.md#system) · [Config](hermes.md#config) |
 | Hooks | *Hermes › Hooks*, *Hermes › Hooks › Gateway*, *Hermes › Hooks › Outbound webhooks* | [Hooks](hermes.md#hooks) |
 | Channels, Webhooks | *Hermes › Channels*, *Hermes › Webhooks* | [Channels](hermes.md#channels) · [Webhooks](hermes.md#webhooks) |
@@ -411,6 +421,17 @@ Hermes engine stops, Kyllene restarts it by itself and reconnects the conversati
 it by hand. After every Hermes update Kyllene checks that everything it uses still works and tells you if not.
 Update, doctor and gateway restart run one at a time: reopening the window shows the action that is running, with
 its log.
+
+| Feature | What it is for | Where |
+|---|---|---|
+| Lock a skill | Keep a skill as it is: neither the agent nor the curator changes or archives it; you can still edit it yourself. | The lock in the skill's row, [Hermes › Skills](hermes.md#skills) |
+| Prices of paid MCP tools | Your price per tool and a spend limit per chat: Hermes shows the price when asking for approval and asks before every further paid call once a chat would go over the limit. Needs Hermes 0.23.6 or newer. | [Hermes › MCP servers](hermes.md#mcp-servers) › *Edit* › *Prices and spend limit* |
+| Update plugins | *Update all* updates every user plugin at once; *Automatic plugin updates* lets Hermes check and install updates in the background. | [Hermes › Plugins](hermes.md#plugins) (*Installed*; the switch in the *Providers* row) |
+| Plugin settings | Edit a plugin's settings like `hermes plugins config`. Needs Hermes 0.23.4 or newer. | *Settings* on the plugin's row, palette *Plugin settings* |
+| Subagents | How delegated sub-agents get their model (*Delegation mode*), and the routes by model or by profile. | [Hermes › Models & providers](hermes.md#models--providers) › *Subagents*, palette *Hermes › Models & providers › Subagents* |
+| Cron results | Finished runs of cron jobs that deliver to *Cron results in Kyllene*, with unread marks; *Continue* carries a result on in a new conversation. Needs Hermes 0.23.6 or newer. | The clock button next to the bell (with the unread count), *Cron results* in a job's detail, palette *Cron results* (own shortcut in [Settings › Shortcuts](settings.md#shortcuts)); [guide](hermes.md#cron-results) |
+| Stop a cron job | Stop the run that is going on now; the schedule stays. | *Stop* in the job's detail in [Hermes › Cron jobs](hermes.md#cron-jobs), or under the running row in [Overview › Timeline](#overview-today-and-timeline) |
+| Password vault | The logins, cards and addresses Hermes' browser fills in without the model seeing them: list, add, delete; password managers as login sources, unlock, *Lock all*. | [Hermes › Password vault](hermes.md#password-vault), palette *Hermes › Password vault* |
 
 ## Updates, help and first start
 

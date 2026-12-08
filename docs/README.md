@@ -9,7 +9,7 @@ and [Manage Hermes](hermes.md). Wondering what something is for, or whether Kyll
 | [Install and update](https://cpoint-eu.github.io/kyllene/#install) | Requirements, the one-line installer, `.deb` / `.rpm` packages, the Windows beta (`.msi`), automatic updates, uninstall (also [in Czech](https://cpoint-eu.github.io/kyllene/cs/#install)) |
 | [Everything in Kyllene](features.md) | A catalog of every feature by area: what it is for, where you find it (menu, shortcut, palette command) and the guide that explains it; also [dialogs in their own window](features.md#dialogs-in-their-own-window) |
 | [Settings](settings.md) | Every Settings tab: what each option does, its default, and when to change it |
-| [Manage Hermes](hermes.md) | The Hermes window: skills and the hub, MCP servers and tool selection, plugins, cron jobs, profiles, models and providers, keys, memory, logs, system, config, hooks, channels, webhooks, statistics |
+| [Manage Hermes](hermes.md) | The Hermes window: skills and the hub, MCP servers, tool selection and tool prices, plugins and their settings, cron jobs and cron results, profiles, models and providers (with subagents), keys, the password vault, memory, logs, system, config, hooks, channels, webhooks, statistics |
 | [Projects and tasklists](projects.md) | Projects, instructions and memory, files and outputs, the Git panel, focus mode, tasklists with AI |
 | [Kanban](kanban.md) | Boards and the Inbox, columns, handing cards to agents, answers, runs and reviews |
 | [Coding agents](coding-agents.md) | Claude Code and Codex inside Kyllene: what they need, conversations, history, Kanban |

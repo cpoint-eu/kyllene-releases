@@ -1,7 +1,8 @@
 # Manage Hermes in Kyllene
 
 Everything you would otherwise do in Hermes' terminal or its web dashboard (skills, MCP servers, plugins, cron
-jobs, profiles, keys, memory, logs, hooks, webhooks, messaging channels, config) is in the **Hermes** window.
+jobs, profiles, keys, the password vault, memory, logs, hooks, webhooks, messaging channels, config) is in the
+**Hermes** window.
 
 Open it with the sliders icon in the top bar, `Ctrl+Shift+H`, the top menu **Hermes**, or the palette (`Ctrl+K`,
 every tab has its own entry). The window works on the **same data** as the Hermes dashboard and terminal: a change
@@ -18,7 +19,7 @@ masked fields. Kyllene never keeps them and never shows them again, only Hermes'
 
 **Tabs:** [Skills](#skills) · [Download skills](#download-skills) · [MCP servers](#mcp-servers) ·
 [Plugins](#plugins) · [Cron jobs](#cron-jobs) · [Profiles](#profiles) · [Models & providers](#models--providers) ·
-[Keys](#keys) · [Memory](#memory) · [Logs](#logs) · [System](#system) · [Config](#config) · [Hooks](#hooks) ·
+[Keys](#keys) · [Password vault](#password-vault) · [Memory](#memory) · [Logs](#logs) · [System](#system) · [Config](#config) · [Hooks](#hooks) ·
 [Channels](#channels) · [Webhooks](#webhooks) · [Statistics](#statistics) · [Achievements](#achievements) ·
 [Documentation](#documentation)
 
@@ -34,6 +35,8 @@ Skills are Hermes' procedural memory: a `SKILL.md` with instructions it loads wh
   built-in ones only switched off (a Hermes update would overwrite an edit).
 - **New skill**: *Name*, *Category*, *When to use it* (one line starting with "Use when …"; Hermes decides from it
   when to load the skill) and *Instructions*.
+- The **lock** in a skill's row (*Lock skill* / *Unlock skill*) protects it: a locked skill is neither changed nor
+  archived by the agent or the curator, stays usable, and you can still edit it yourself.
 
 ## Download skills
 
@@ -65,6 +68,12 @@ MCP servers give Hermes new tools (GitLab, Notion, a database, your own service)
   *Allow new server tools automatically*, *Resources* and *Prompts* decide what else the server may add.
 - **Activate in open conversations** connects a new server in conversations that are already open, without
   restarting them (Hermes otherwise picks it up only in new conversations).
+- **Prices and spend limit** (in a server's **Edit**, Hermes 0.23.6 or newer) are for paid tools: a price per tool
+  (a number or a range `min-max`; **Load the server's tools** offers their names), a **Spend limit per chat** and
+  the **Price unit** (empty = credits). Hermes shows the price when it asks for approval and, once a chat would go
+  over the limit, asks before every further paid call, even on a trusted server. The prices are your own estimates,
+  not the provider's bill. When Hermes cannot read the prices saved for a server, it does not start that server;
+  the editor says so and saving there repairs them.
 
 ## Plugins
 
@@ -77,6 +86,15 @@ MCP servers give Hermes new tools (GitLab, Notion, a database, your own service)
   (plugins for the official Hermes Desktop app, which do nothing in Kyllene and are hidden by default).
 - A plugin with settings or its own MCP server shows them in its detail; **Activate in open conversations** connects
   it in conversations that are already open.
+- **Settings** on a plugin's row (palette *Plugin settings*, Hermes 0.23.4 or newer) edits the same settings as
+  `hermes plugins config`: the plugin's own fields and the `.env` variables it needs, with where to get them. A plugin
+  that does not describe its settings gets a JSON / YAML field; hidden values stay as they are unless you type a new
+  one. Changes apply to new conversations.
+- **Update all** (under *Installed*) updates every user plugin, like `hermes plugins update`, and sums up what was
+  updated; a plugin whose update needs your confirmation is left for you to update on its own.
+- **Automatic plugin updates** (in the *Providers* row): *Update plugins automatically* and *Check every N hours*.
+  Hermes checks in the background and installs updates that pass its security scan; ones that need your approval
+  wait. It applies to all plugins of the agent.
 
 ## Cron jobs
 
@@ -96,14 +114,33 @@ and delivers the answer where you choose. Jobs are run by the Hermes **gateway**
 | **Agent / Script** | *Agent*: a model runs the prompt on every run (costs tokens). *Script*: Hermes runs a script from its scripts folder without any model; its output is the result. |
 | **Name**, **What should Hermes do** | Each run is a new conversation without context, so write the prompt so it stands on its own. |
 | **Schedule** | A cron expression (`0 7 * * *`), an interval (`every 30m`), weekly (`every monday 9am`) or one-off (`in 2h`, `2026-11-01T09:00`); the chips fill in common ones. |
-| **Deliver to** | *Only save* or a connected messaging platform ([Channels](#channels)). |
+| **Deliver to** | *Only save (no message)*, a connected messaging platform ([Channels](#channels)), *Cron results in Kyllene* (agent jobs; see [Cron results](#cron-results)) or a *Room*: the result is posted into one of your [rooms](features.md#agents-rooms-and-delegated-agents) as one message labelled with the job's name, and the agents there answer only when it @mentions them. |
+| **Message header** | *Profile default*, *On* (Hermes' heading „Cronjob Response: …“ and a footer on how to manage the job) or *Off* (only the result, clean to read). Applies to this job only. |
+| **New thread for every run** | Only for a job created in a Telegram topic: on, every run opens a new topic instead of posting into the same one. A profile setting: it applies to every such job from its next run on. |
 | **Skills**, **Model**, **Thinking** | What the run loads and which model runs it (empty = Hermes' default). |
 | **Run the agent** | *Always*, *When a script changes* or *When a URL changes*: the cheap check runs on schedule without a model and the agent runs only once the output changes. The cheapest way to watch something. |
 | **Folder**, **Runs** | The working folder of the run, and how many runs before the job stops (empty = keep running). |
+| **Missed runs** | What happens with runs missed while the computer was off: *Default* (Hermes decides: a repeating job usually runs once, a one-time job is skipped), *Run once* (one run for all it missed, then back to the schedule) or *Skip* (wait for the next scheduled time). |
 | **Create paused** | Create it switched off. |
 
+- The list says where each job writes (*→ Telegram*, *→ Room …*).
 - A job's detail has **Run now**, **Edit**, **Save as template**, **Delete** and its **History**; a click on a run
-  opens its output in the right panel.
+  opens its output in the right panel. While a run is going on, **Stop** ends it (it asks first); the schedule stays
+  and the next run starts as planned. *Stop* is also under a running cron job on the
+  [Timeline](features.md#overview-today-and-timeline). Stopping needs Hermes 0.23 or newer.
+
+### Cron results
+
+Jobs that deliver to **Cron results in Kyllene** (Hermes 0.23.6 or newer) land in the **Cron results** window: every
+run with its job, time, a short preview and an *Unread* mark. Open it with the clock button next to the bell (it
+shows the unread count and appears once there are results), **Cron results** in a job's detail (only that job's
+runs), or the palette *Cron results*.
+
+- **Continue** opens the result: what you write under it starts a new conversation that continues from it (Hermes
+  keeps the result itself read-only). Once a conversation continues a result, the row is marked *continued* and
+  **Continue** opens that conversation; **Result** then opens the run itself. Attachments go into the new
+  conversation after the first message.
+- **Mark read** / **Mark unread**; **Job** opens the job.
 
 ## Profiles
 
@@ -140,6 +177,13 @@ Who Hermes can talk to, and which model does what.
 - **Endpoints**: your own OpenAI-compatible server, such as a local LM Studio, Ollama or vLLM, or a company proxy.
 - **MoA** (Mixture of Agents): presets where several reference models answer at once and an aggregator merges
   their answers, with temperatures and a time limit.
+- **Subagents** (palette *Hermes › Models & providers › Subagents*): how the agent hands tasks to delegated
+  sub-agents. **Delegation mode**: *Default* (every subagent runs on the subagent model, otherwise on the parent's),
+  *By model* (the agent picks one of your **Model routes**, such as *fast* or *deep*, by its description), *By
+  profile* (each subagent runs as one of the listed **Profile routes**, with that profile's model, skills, keys and
+  `SOUL.md`; list only profiles you trust with that) or *Plugin* (another delegation plugin decides). **New route**
+  adds a route with *Name*, *Model*, *Thinking* and *Description*. Routes by model and by profile come with the
+  `advanced-delegation` plugin ([Plugins](#plugins)). The mode applies from the next conversation.
 
 The main and backup model for new conversations are set in [Settings › Models](settings.md#models).
 
@@ -149,6 +193,27 @@ Every variable in Hermes' `.env`, grouped (*Model providers*, *Tools*, …) with
 the ones with a value, **Advanced** adds base-URL overrides and debug switches. A key's detail sets a new value or
 **Remove**s it (also from Hermes' credential pool). **Add key** stores your own variable, for example a token a
 skill or MCP server needs.
+
+## Password vault
+
+Hermes' own password vault: logins, payment cards and addresses, encrypted on this computer. The agent's browser
+fills them into pages without the model ever seeing them. The **Hermes** button at the top switches to another
+agent's vault.
+
+- **Saved items**: each with its kind, name, web address, username, where it is stored and when it was added.
+  Passwords, card details and authenticator keys are never shown, only whether they are there. **Delete** removes an
+  item from the vault for good (it asks first).
+- **Add**: a *Login* (web address, username or email, password, optional authenticator key for 2FA), a *Payment
+  card* or an *Address*; secrets are typed into masked fields and go straight to Hermes. Hermes fills a login only
+  into pages of its web address.
+- **Login sources**: Hermes' vault (always on) and the password managers Hermes can read logins from. Switch one on
+  (*Use this password manager*) and unlock it with its master password (the **Unlocked** switch): the password goes
+  straight to the manager's command-line tool and is not stored anywhere; Hermes keeps only the session. Logins of a
+  locked manager are not listed. A manager whose tool is not installed says so.
+- **Lock all** (shown while a password manager is unlocked) locks every unlocked one.
+
+When the vault key cannot be found, the system keychain is locked or Hermes is too old, the tab says so in plain
+words and leaves the saved items untouched.
 
 ## Memory
 

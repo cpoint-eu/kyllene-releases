@@ -27,6 +27,7 @@ where every command also shows its shortcut.
 | `Ctrl+Shift+O` | Project outputs (right panel) on / off |
 | `Ctrl+Shift+D` | Bookmarks window |
 | none by default | Hermes › System, Loops › runs, the Kanban board and the recording transcription in a [window of their own](features.md#dialogs-in-their-own-window): set your own key in [Settings › Shortcuts](settings.md#shortcuts) (**Set**) |
+| none by default | [Cron results](hermes.md#cron-results) (finished scheduled jobs); in an open room *Room: who answers* and show / hide *Room: purpose and notes* ([rooms](features.md#agents-rooms-and-delegated-agents)): set your own key in [Settings › Shortcuts](settings.md#shortcuts) (**Set**) |
 
 `Esc` closes the topmost dialog in the main window; in a dialog that has moved into its own window it does nothing
 (close that window with its ✕).

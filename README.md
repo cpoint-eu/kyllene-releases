@@ -90,6 +90,8 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - **Search everything** with `Ctrl+K`: conversations, projects, files, tasklists and every command.
 - **Quick capture**: a global shortcut takes a screenshot, you add a question, the answer appears in a small window.
 - Attachments and pasted images, prompt templates, bookmarks, export, `/later` (continue at a set time or when a background job ends).
+- The bar under the message box shows whether the **prompt cache** is still live (and for how long), and a Hermes
+  `/loop` with its countdown and runs, with pause, resume and stop.
 - A conversation keeps running when you close the app; drafts and attachments survive restarts.
 
 ### A pet that keeps an eye on the agent
@@ -105,6 +107,7 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - One picker for every provider Hermes knows: search, description, price, context window, capabilities.
 - Benchmark classes and favourites; switch the model of a running conversation in one click.
 - **Compare**: send one prompt to two models side by side and continue with the winner.
+- **Check backup models** before you need them: a verdict per model, optionally with a live test request.
 
 ### Projects and tasks
 
@@ -118,8 +121,9 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 ### Agents
 
 - Hermes profiles as **agents** with their own model, thinking level, memory and personality; group them in categories and rooms.
+- **Rooms** have a purpose and shared notes every agent gets, and you choose who answers a message that names no one: everyone, a lead bot or Hermes' automatic router.
 - **Claude Code and Codex** run inside the app with approvals, slash commands and their history.
-- Delegated sub-agents and background processes are visible in the conversation while they run.
+- Delegated sub-agents and background processes are visible in the conversation while they run; a finished sub-agent can be continued.
 
 ### Widgets: make it do what you need
 
@@ -146,7 +150,8 @@ wherever you want: the side panel, the Overview, the top or bottom bar, or the m
 
 ### Manage Hermes
 
-- Skills and the skills hub, MCP servers (with per-tool selection), plugins, cron jobs, profiles, API keys, memory, logs, hooks, webhooks, config and stats, all without a terminal.
+- Skills and the skills hub, MCP servers (with per-tool selection and prices of paid tools), plugins (settings, updates), cron jobs, profiles, API keys, the password vault, memory, logs, hooks, webhooks, config and stats, all without a terminal.
+- Cron jobs can post into a room or into **Cron results**, where you continue a result in a new conversation; stop a running job with one click.
 - Hermes on your own servers over SSH, and threads from Discord and other gateways as normal conversations.
 - After every Hermes update Kyllene checks that everything it uses still works and tells you if something broke.
 

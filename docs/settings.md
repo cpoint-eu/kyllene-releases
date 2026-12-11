@@ -18,7 +18,7 @@ Some choices are kept **only on this computer** (folders, devices, microphone), 
 computers** when [sync](sync.md) is on. Each section below says which.
 
 **Tabs:** [Projects](#projects) · [Appearance](#appearance) · [Pet](#pet) · [Models](#models) · [Backup & sync](#backup--sync) ·
-[Notifications](#notifications) · [Speech to text](#speech-to-text) · [Voice](#voice) ·
+[Notifications](#notifications) · [Conversations](#conversations) · [Speech to text](#speech-to-text) · [Voice](#voice) ·
 [Automatic deletion](#automatic-deletion) · [Widgets](#widgets) · [Shortcuts](#shortcuts) · [Servers](#servers) ·
 [Coding agents](#coding-agents) · [Prompt templates](#prompt-templates) · [Quick capture](#quick-capture) ·
 [About](#about) · [Status bar](#the-status-bar)
@@ -46,6 +46,9 @@ Where new projects go and how they are stored. More about projects: [Projects an
 | **Theme** | built-in look (*Navy*) | The list of looks. **New theme** starts the theme editor (from the current look or a preset; nothing is saved before *Create*). **Import…** loads a theme exported from Kyllene as `.json`. **Restore default look** switches back to the built-in look in both modes; your own themes stay. |
 | **Open Activity in the thread** | *In panel* | Where a click on a turn's Activity row opens the list of tool calls: *In panel* = the Activity panel on the side, *In place* = unfolded right in the conversation. |
 | **Open the agent's browser by itself** | on | The first time a turn works in a browser, the right panel switches to the agent's browser so you can watch. Off = open it yourself with the globe next to the turn's Activity row or from the palette. |
+| **Separate windows open at once, at most** | 8 | 4, 8 or 16. Each separate window (a conversation, a dialog, a run) uses its own memory; opening one more closes the one you used longest ago, and a conversation goes back into the main window with its unsent text. |
+| **Release the hidden quick-capture form after** | 5 min | 1, 5 or 30 minutes. After sending, the [quick capture](quick-capture.md) form stays loaded so it opens instantly; hidden this long with nothing unsent in it, it is released and the next open takes a moment longer. |
+| **Watch Kyllene's memory, offer to free it from** | 2 GB | *Off*, 1, 1.5, 2 or 3 GB. Once a minute Kyllene adds up the memory of the app and its windows; at the limit the bell offers **Free memory**: hidden and long unused separate windows close (a conversation goes back into the main window with its unsent text) and caches are trimmed, nothing unsent is lost. **Free memory** next to the choice does it now; the line below shows the current use. Also palette *Free memory*. |
 
 Light/dark mode, the colour scheme, the surface style and the **language** (English / Czech) sit in the
 [status bar](#the-status-bar) at the bottom, so you can switch them without opening Settings.
@@ -82,6 +85,8 @@ composer.
 | **Free backup model** | not set | The last resort when the backup fails too; pick a free model so it never costs anything. |
 | **Check backup models** | – | Hermes checks every model of the backup chain: is its provider set up, with a login or key? Nothing is sent to the models unless you switch on *Also send a test request* (one short request per model, costs a few tokens). Each model gets a verdict (*OK – answered*, *Error – out of credit*, *Error – no login or API key for this provider*…). Needs Hermes 0.23.2 or newer. Also palette *Settings › Models › Check backup models*. |
 | **Thinking** | Hermes' default (*Medium*) | How hard the model thinks in new conversations of the default agent, and in helper tasks without their own level. Other agents do **not** take this level over: without their own level they run on Hermes' default; give an agent its own in its detail › **Basics** › **Thinking** ([Manage Hermes › Profiles](hermes.md#profiles)). One conversation can change it in the composer. |
+| **Advanced › Prompt cache lifetime** | *Automatic (Hermes decides)* | How long the provider keeps the prompt cache (Hermes' `prompt_caching.cache_ttl`): *Automatic* = 1 hour for conversations you type into, 5 minutes for background work (subagents, cron, Kanban); or *5 minutes*, *1 hour*, *Off (no prompt cache)*. |
+| **Advanced › Compact after inactivity** | empty (off) | After how many seconds without activity the conversation's context is compacted automatically, before the next reply (Hermes' `compression.idle_compact_after_seconds`; `1800` = 30 minutes). `0` = off, empty = Hermes' default (off). |
 | **Provider per model maker** | *Any provider* | When the same models come from several providers (Claude from Anthropic and from OpenRouter, for example), pick the one to use: the others then hide that maker's models in every model list. Saves you from picking the paid route by mistake. Shared across your devices. |
 | **Model classes from benchmarks** | estimated | The picker sorts models into classes. Without a key the class is estimated from the model name and price; with a free [Artificial Analysis](https://artificialanalysis.ai) API key it comes from benchmarks. The key goes into Hermes' `.env`; Kyllene does not keep it. |
 
@@ -119,6 +124,9 @@ computers](sync.md).
 | **Sync folder** / **Sync repo** | empty | The place itself. Each device writes only its own file (`kyllene-sync-<computer>.json`), so there are no conflicts; the newest change wins. |
 | **Also store backups in the repo** *(git)* | off | Puts backups into the sync repo too (`backups/`, newest 7 per device). |
 
+A single project or agent can stay off sync: switch off **Sync with other devices** in its *Edit project* › *Basics*
+or in Hermes › Profiles ([Sync › Keep a project or agent on one computer](sync.md#keep-a-project-or-agent-on-one-computer)).
+
 ## Notifications
 
 ![Settings › Notifications](../media/docs/settings-notifications.webp)
@@ -145,6 +153,12 @@ nor as a desktop notification.
 **Skill and memory changes in the thread**: when Hermes updates a skill or saves to its memory, Kyllene shows it as a
 muted line in the conversation. How much Hermes' review after a turn reports is Hermes' own setting
 `display.memory_notifications` (off / on / verbose); this section only shows its current value.
+
+## Conversations
+
+| Option | Default | What it does / when to change it |
+|---|---|---|
+| **Warn about a long conversation** | from 150k tokens | *Off*, or from 100k, 150k, 200k, 300k or 500k tokens of context. Above it a strip above the message box offers to carry the conversation into a new one (**Carry into a new conversation…**): every further message re-reads the whole context and costs more. Only this computer. A script or an agent can set it too: a `long-conv.json` file with `{"tokens": 200000}` (`0` = off) in Kyllene's data folder ([where it is](README.md#where-your-data-lives)). |
 
 ## Speech to text
 
@@ -274,6 +288,7 @@ capture](quick-capture.md).
 | Option | Default | What it does / when to change it |
 |---|---|---|
 | **Icon in the system tray** | on | Its menu opens the capture or takes a screenshot. On GNOME it needs the AppIndicator extension. |
+| **Closing the window keeps Kyllene running in the tray** | off | Off: closing the window quits Kyllene. On: it only hides, and **Quit Kyllene** in the tray icon's menu ends it (the first time, a notification says so). Works only with the tray icon on, and only where a tray icon can really be shown. |
 | **System-wide shortcut** | off (suggested `Ctrl+Alt+Space`) | Works in every app. The desktop asks you once to confirm it; change the keys later in the system settings (*Apps › Kyllene › Global shortcuts*). |
 | **Try it** | – | Opens the capture window now. |
 
@@ -283,7 +298,8 @@ The Kyllene version, the Hermes versions this release was tested with (and the o
 Hermes you have, and **Check for updates**. Kyllene checks by itself shortly after start and once a day; a new
 version opens a window with *What's new* and **Update and restart**. When your Hermes is older than the one the new
 version was tested with, the window offers **Update Hermes and Kyllene** instead: it runs the Hermes update (this
-restarts the gateway, so running conversations and agents are interrupted) and then installs Kyllene. **Only
+restarts the gateway; running conversations and agents are not interrupted, the update waits until they finish,
+about half an hour at most, or **Stop all** stops them) and then installs Kyllene. **Only
 Kyllene** stays available while your Hermes is new enough for it; when it is older than the oldest Hermes the new
 version supports, Kyllene can only be updated together with Hermes. `hermes update` always brings the newest stable
 Hermes, so you may end up a little above the tested version; Kyllene then checks itself as after any Hermes update.

@@ -70,7 +70,7 @@ account, no cloud of its own.
 | **Coding agents** | Separate terminals | Claude Code and Codex inside the app, with the same approval cards |
 | **Managing Hermes** | Editing YAML, CLI commands | Skills, MCP servers, plugins, cron, profiles, keys, memory, logs and gateways in one screen |
 | **Costs and usage** | Numbers per session | Overview of tokens and costs by model, agent and project; subscription limits with a pace line; a timeline of the whole day |
-| **Several computers** | Each one on its own | Projects, tasklists, settings and widgets sync through GitHub or your cloud drive |
+| **Several computers** | Each one on its own | Projects, agents, tasklists, settings and widgets sync through GitHub or your cloud drive |
 | **Your own additions** | Skills and plugins for the agent | Plus widgets for the app: anything you want on screen, written by you or by Hermes itself |
 | **The pet** | A pet in the TUI | The same pet with moods, comments in a speech bubble and a memory; talk to it by name, hatch your own with AI, pop it out onto the desktop |
 | **Getting started** | `hermes setup` | Kyllene offers to install Hermes, then a first-run guide checks it, connects a model, creates a project and gives a short tour of the window |
@@ -84,7 +84,8 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - Answers stream live with tables, Mermaid diagrams and syntax-highlighted code; copy, save or edit a diagram.
 - **Activity panel** shows every tool call as it happens: what ran, how long it took, what it returned.
 - The agent asks with **clickable choices**; risky commands wait for your OK; file writes can be reviewed as a diff.
-- **Many conversations at once**: tabs, a grid, free windows, or a conversation in its own window.
+- **Many conversations at once**: tabs, a grid, free windows, or a conversation in its own window. Each tab shows
+  whether its conversation is working, finished while you looked elsewhere, or waits for your answer or approval.
 - **Dialogs in their own window**: move Kanban, Settings, Hermes › System, a model comparison, a pet hatch and more
   out of the main window (onto a second monitor, say); the work keeps running and the bell tells you when it is done.
 - **Search everything** with `Ctrl+K`: conversations, projects, files, tasklists and every command.
@@ -92,7 +93,8 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - Attachments and pasted images, prompt templates, bookmarks, export, `/later` (continue at a set time or when a background job ends).
 - The bar under the message box shows whether the **prompt cache** is still live (and for how long), and a Hermes
   `/loop` with its countdown and runs, with pause, resume and stop.
-- A conversation keeps running when you close the app; drafts and attachments survive restarts.
+- A conversation keeps running when you close the app; drafts and attachments survive restarts. A long conversation
+  offers to carry on in a new one before every message gets expensive.
 
 ### A pet that keeps an eye on the agent
 
@@ -150,7 +152,7 @@ wherever you want: the side panel, the Overview, the top or bottom bar, or the m
 
 ### Manage Hermes
 
-- Skills and the skills hub, MCP servers (with per-tool selection and prices of paid tools), plugins (settings, updates), cron jobs, profiles, API keys, the password vault, memory, logs, hooks, webhooks, config and stats, all without a terminal.
+- Skills and the skills hub, MCP servers (a catalog from the official MCP Registry, live connection state, per-tool selection and prices of paid tools, changes without a gateway restart), plugins (settings, updates), cron jobs, profiles, API keys, the password vault, memory, logs, hooks, webhooks, config and stats, all without a terminal.
 - Cron jobs can post into a room or into **Cron results**, where you continue a result in a new conversation; stop a running job with one click.
 - Hermes on your own servers over SSH, and threads from Discord and other gateways as normal conversations.
 - After every Hermes update Kyllene checks that everything it uses still works and tells you if something broke.
@@ -184,7 +186,9 @@ wherever you want: the side panel, the Overview, the top or bottom bar, or the m
 ## Get Kyllene
 
 **Requirements:** Linux x86_64 or Windows 10/11 x64 (beta). Linux is tested on Manjaro, Ubuntu 22.04 and 24.04 and
-Fedora (GNOME, Wayland); the same AppImage runs on other modern distros too.
+Fedora (GNOME, Wayland); the same AppImage runs on other modern distros too. Kyllene 0.0.17-beta and newer need
+[Hermes Agent](https://hermes-agent.nousresearch.com/) 1.0 or newer: if you already have an older Hermes, update it
+first (`hermes update`, or *Update Hermes and Kyllene* in Kyllene's update window).
 
 ### Linux
 
@@ -280,7 +284,8 @@ rights on Windows) unless a step says so, and then ask the user first.
    Anything else (macOS, ARM): stop, it is not supported yet. Linux is tested on Manjaro, Ubuntu and Fedora; other
    modern distros work too.
 2. **Check for Hermes Agent.** `command -v hermes || ls ~/.local/bin/hermes`
-   - Found: go on.
+   - Found: check `hermes --version`. Kyllene needs Hermes 1.0 or newer; when it is older, run `hermes update`
+     (ask the user first: it restarts Hermes' gateway), then go on.
    - Missing: install it without questions (no sudo, a few GB in `~/.hermes`, needs `git` and `curl`;
      `--skip-setup` makes the installer non-interactive):
 

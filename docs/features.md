@@ -35,7 +35,7 @@ live and render tables, Mermaid diagrams, charts and syntax-highlighted code.
 | Move to a project or agent | Put a conversation into a project (its folder and instructions apply) or hand it to another agent (its model, personality and skills continue it). | Click the project label on the tab, drag the conversation onto a project, or ⋯ *Conversation tools* › *Move to project…* |
 | Delete conversation | Delete it from Hermes for good (asks first). | *Delete conversation* at the end of the bar under the message box, or the conversation's row in the left menu |
 | Delete old conversations | Preview which old conversations would go, then delete them in one go. | Palette *Delete old conversations…*; automatic deletion: [Settings › Automatic deletion](settings.md#automatic-deletion), palette *Settings: automatic deletion* |
-| Stop | Stop the running answer; *Stop all running conversations (3)* stops every busy conversation at once. | `Esc` in the message box, the stop button, the status bar; palette *Stop all running conversations (n)* (shown while something runs) |
+| Stop | Stop the running answer; *Stop all running conversations (3)* stops every busy conversation at once. Messages that were still queued are not sent after a stop: the queue strip says *Queue paused: 2* and offers *Continue queue* (send them one by one, as if you had not stopped) or *Discard*. | `Esc` in the message box, the stop button, the status bar; palette *Stop all running conversations (n)* (shown while something runs), *Continue the paused queue* / *Discard the paused queue* (shown while a queue is paused) |
 | Edit and resend | Rewrite one of your messages and send it again (later answers go away). | Hover your message › *Rewrite this message and send it again* |
 | Branch | A new conversation with everything before a message, that message ready to edit; the original stays. | Hover your message › *New conversation with everything before this message* |
 | Copy | Copy one code block, the whole conversation, or the n-th answer. | *copy* on a code block; palette *Conversation: copy as Markdown*; `/copy` |
@@ -46,6 +46,7 @@ live and render tables, Mermaid diagrams, charts and syntax-highlighted code.
 | Loops (`/loop`) | Hermes' `/loop` repeats a prompt in the conversation. The bar shows the countdown to the next run (*first run in* with `--later`), the runs so far (`n/m` with `--times`, ∞ with `--forever`) or the state: *running*, *waiting for the goal*, *loop paused*, *loop finished*; hover for the schedule and the reason it paused or finished. Pause, resume or stop it right there. | The bar under the message box; palette *Pause the loop* / *Resume the loop* / *Stop the loop (/loop stop)* / *Clear the finished loop* (shown while the conversation has a loop) |
 | Muted chats | A messaging chat muted with Hermes' `/mute` (Hermes does not reply there until `/mute` is sent again, or until the set time) is marked *muted* in the conversation lists, on its tab and in its header. | Automatic, on [Gateway](#servers-and-gateway) threads |
 | Context and compression | See what fills the context and compress the conversation when it gets long. | ⋯ *Conversation tools* › *Context and compression…*, palette *Conversation: context and compression* |
+| Long conversation | Every new message re-reads the whole conversation, so a long one gets slow and expensive. From 150k tokens of context (your choice, or off) a strip above the message box says so and offers *Carry into a new conversation…*; *Hide* hides it until the conversation grows by another 50k tokens. Not shown while a turn runs, nor in Kanban and cron runs. | The strip above the message box; the threshold in [Settings › Conversations](settings.md#conversations) |
 | Export | Save the conversation as Markdown, HTML or PDF. | ⋯ *Conversation tools* › *Save as …*, palette *Conversation: save as Markdown* / *Conversation: save as HTML* / *Conversation: save as PDF* |
 | Hand over | A handoff document for a person or another AI: asks who it is for and what to include. | ⋯ *Conversation tools* › *Hand over (/handover)*, palette *Conversation: hand over (/handover)* |
 | Carry into a new conversation | Picked messages, word for word or as an AI summary, start a new conversation, also in another project, agent or model. | ⋯ *Conversation tools* › *Carry into a new conversation…*, palette *Conversation: carry into a new conversation…* |
@@ -68,6 +69,7 @@ agent's browser show here too.
 | Activity row | One line per turn in the thread with what the agent is doing right now. | In the thread, above the answer |
 | Activity panel | The full list of tool calls of a turn on the side; *Previous turn* / *Next turn*, *↓ latest*. | Click the Activity row (*Open in the Activity panel*), `Ctrl+Shift+F9`, palette *Activity: toggle panel*; resize with the arrow keys ([shortcuts](shortcuts.md#activity-panel-edge-focused)) |
 | In place | Unfold the tool calls right in the conversation instead of the panel. | *Unfold here in the conversation* on the row; default in [Settings › Appearance](settings.md#appearance) |
+| Conversation branches | The folders and git branches (worktrees) the conversation and its subagents worked in: a line *2 branches* under the panel header unfolds the list with the repository, branch, folder and which subagent used it; each row opens the folder in your file manager. Shown only when Hermes reports such branches. | Activity panel, under its header |
 | Agent's browser | Watch the agent's browser live while it works on a web page; *Stop the agent* from there. | Right panel (opens by itself, [Settings › Appearance](settings.md#appearance)), the globe next to the Activity row, palette *Agent's browser* / *Hide the agent's browser* |
 
 ## The message box and commands
@@ -90,7 +92,7 @@ agent's browser show here too.
 | Attach files | Send files with the next message. | *Attach files* under the message box, or drag files into the conversation |
 | Paste an image | A screenshot or picture from the clipboard becomes an attachment. | `Ctrl+V` in the message box |
 | PDFs | The agent reads a PDF's text; one click sends its pages as images instead (scans, charts, layout). | The *as text* / *pages* chip on an attached PDF |
-| Files from answers | Files the agent created open in the right panel: preview, source, *Edit*, *Open in the system app*, *Download*. | Click the file in the answer |
+| Files from answers | Files the agent created open in a sheet at the right edge, over the conversation (the widgets of the right panel stay underneath): preview, source, *Edit*, *Open in the system app*, *Download*. `Esc`, ✕ or a click beside it closes it (not while you edit); drag its left edge to make it wider or narrower. | Click the file in the answer |
 
 ## Prompt templates
 
@@ -131,8 +133,8 @@ Let a conversation continue by itself later, even with the app closed (while the
 | Feature | What it is for | Where |
 |---|---|---|
 | Model picker | Every model of every provider Hermes knows: favourites first, then the detailed choice with search, description, price, context window, capabilities and benchmark classes. | Model chip under the message box, palette *Switch model of this conversation* |
-| Thinking | How hard the model thinks, per conversation. | Thinking chip next to the model |
-| Defaults | The model for new conversations, backup models, the provider per model maker. | [Settings › Models](settings.md#models), palette *Settings › Models*; providers: [Hermes › Models & providers](hermes.md#models--providers) |
+| Thinking | How hard the model thinks, per conversation. Only the levels the current model supports are offered; a level it does not support is replaced by the nearest one it does. | Thinking chip next to the model |
+| Defaults | The model for new conversations, backup models, the provider per model maker; under *Advanced* the prompt cache lifetime and compaction after inactivity. | [Settings › Models](settings.md#models), palette *Settings › Models*; providers: [Hermes › Models & providers](hermes.md#models--providers) |
 | Check backup models | Hermes checks every backup model: is its provider set up, with a login or key? Optionally one short test request per model shows whether it really answers. A verdict per model. | Settings › Models › *Check backup models*, palette *Settings › Models › Check backup models* |
 | Subagent models | How delegated sub-agents get their model: one for all, or routes by model or by profile. | [Hermes › Models & providers › *Subagents*](hermes.md#models--providers), palette *Hermes › Models & providers › Subagents* |
 | Limits | Plan limits of the current provider (session, week) with the time to reset. | Bottom of the left menu (*Limits · provider*); click for models and providers |
@@ -143,9 +145,10 @@ Let a conversation continue by itself later, even with the app closed (while the
 |---|---|---|
 | Tabs, side by side, free windows | Several conversations at once: tabs, a grid (2–4 side by side or stacked) or free windows you move and resize. | *Layout* button in the tab strip, palette *Layout: tabs* / *Layout: side by side* / *Layout: free windows* |
 | Switch and move tabs | Go to the next, previous or n-th conversation; move a tab; drag tabs to reorder. | `Ctrl+Tab`, `Ctrl+1`…`Ctrl+9`, `Ctrl+Shift+PageUp`/`PageDown` |
+| State on the tab | What each conversation is doing without opening it: dots while it works; a check when a turn finished in a tab you were not looking at (a warning sign when it ended with an error), until you open the tab; and what it waits for from you: a question, an approval, or a password or secret (hover for the details). | The icon on the conversation's tab (also on Claude Code / Codex tabs) |
 | Conversation in its own window | Pop a conversation out into a separate window (for another monitor); *Bring all windows back*. | ⋯ *Conversation tools* › *Open in a new window*, palette *Open conversation in a new window* / *Bring all conversation windows back*; the *n in windows* chip |
 | Hide panels | Hide the left menu or the right panel behind the edge (they slide out on hover) or pin them again. | `Ctrl+B`, `Ctrl+.`, palette *Hide the left menu* / *Pin the left menu*, *Hide the right panel* / *Pin the right panel* |
-| Right panel | Widgets, an opened file, project outputs, the Git panel or the agent's browser: one at a time. | Right side of the window; see [Widgets](#widgets) and [Projects](#projects) |
+| Right panel | Widgets, project outputs, the Git panel or the agent's browser: one at a time. An opened file shows in its own sheet over the content instead, with the widgets underneath. | Right side of the window; see [Widgets](#widgets) and [Projects](#projects) |
 | Layouts | Saved arrangements of the whole app: which parts show where (menus, bars, widgets); switch between them. | *Layout: presets, edit, new* in the top bar, palette *Edit layout* / *New layout* / *Layout: Default* (one command per layout, *Layout: name*) |
 | Edit layout | Hide (eye) or drag (grip) any part: status bar parts, toolbar buttons, widgets, top-menu widgets. | Palette *Edit layout*; `Esc` finishes |
 
@@ -191,7 +194,7 @@ running in the main window; the dialog window only shows it and sends your click
 | Agents | Tab *Agents*: *New agent*, *Agent calls* (who asked whom and what), your agents by category (a click starts a conversation), *Manage agents*. Tab *Rooms*: your rooms, *New room*, *Quick room*, *All rooms (1)*. | Top bar › *Agents*, palette *Menu: Agents* |
 | Hermes | *Skills*, *MCP servers*, *Plugins*, *Models & providers*, *Keys*, *Cron jobs*, *Memory*, *Logs*, *System*, *Open management*. See [Managing Hermes](#managing-hermes). | Top bar › *Hermes*, palette *Menu: Hermes* |
 | Widgets | *Overview* and every widget by group; a click shows a widget or puts a closed one back. | Top bar › *Widgets*; see [Widgets](#widgets) |
-| Help | *Documentation*, *What's new*, *First-run guide*, *Check for updates*, *Report a bug*, *Suggest an improvement*, *About*, *Support development ☕*. | Top bar › *Help*, palette *Menu: Help*; see [Updates and help](#updates-help-and-first-start) |
+| Help | *Documentation*, *What's new*, *First-run guide*, *Check for updates*, *Report a bug*, *Suggest an improvement*, *About*, *Support development ☕*; under *Kyllene* *Restart Kyllene* and *Quit Kyllene*. | Top bar › *Help*, palette *Menu: Help*; see [Updates and help](#updates-help-and-first-start) |
 | Your widgets in a menu | Put any widget into the Work, Agents or Hermes menu as a live link. | In *Edit layout* › *+ Widget* at the bottom of the menu |
 
 Keyboard in the top menu: [shortcuts › Top menu](shortcuts.md#top-menu-work--agents--hermes).
@@ -224,8 +227,8 @@ A project is a folder with its conversations, files, instructions, memory, taskl
 |---|---|---|
 | New project | Create a project (new or existing folder). | **+** next to *Projects* in the left menu, Top menu › Work › *New project*, palette *New project* |
 | Project overview | Everything about the project in one place: conversations, files with their origin, tasklists, Kanban, tokens, models. | *Project overview* next to the project, project menu › *Overview* ([guide](projects.md#project-overview)) |
-| Edit project | *Basics* (code repository, file-write review, safety mode), *Look*, *Instructions* (default agent), *Memory*, *Files*, *Tasklists*, *Storage*, *Sensitive data*. | ⋯ › *Edit project* ([guide](projects.md#the-project-window)) |
-| Files | Browse and preview the project's files in the right panel. | Project menu › *Files* |
+| Edit project | *Basics* (code repository, file-write review, safety mode, *Sync with other devices*), *Look*, *Instructions* (default agent), *Memory*, *Files*, *Tasklists*, *Storage*, *Sensitive data*. | ⋯ › *Edit project* ([guide](projects.md#the-project-window)) |
+| Files | Browse the project's files; a file opens in the sheet at the right edge and the project window stays open beside it, so you can go on browsing. | Project menu › *Files* |
 | Tasklists | Markdown checklists the agent reads and ticks; edit like a document, *Ask AI…* on a task, *Send to Kanban*, *Tasklist by AI…*. | Project menu › *Tasklists* ([guide](projects.md#tasklists)) |
 | Export a tasklist | Copy the tasks or save them as Markdown or PDF to hand them to someone: the whole tasklist or one section, all tasks or only unfinished, with or without notes. | ⋯ of a tasklist or section › *Export…* ([guide](projects.md#tasklists)) |
 | Outputs | A gallery of what agents made in the project: HTML, images, diagrams, PDFs, documents. | Project menu › *Outputs*, `Ctrl+Shift+O`, palette *Project outputs* / *Close project outputs* |
@@ -259,6 +262,7 @@ Hand work to agents as cards; they run in the background, ask when stuck, and yo
 | Thinking per agent | How hard this agent's model thinks in its new conversations; *Hermes default* removes its own level. Agents without their own level do not take over the level from Settings › Models. | Agent window › *Basics* › *Thinking*; also Hermes › *Profiles* ([guide](hermes.md#profiles)) |
 | Categories | Fold agents into categories in the menus; drag a category header to reorder. | *Categories…* on an agent |
 | Rooms | A named room with 2–6 agents: everyone answers your message and they may discuss; `@name` addresses one. | Left menu › *Rooms*, palette *Agent rooms* / *New room* |
+| Room members | Add or remove agents of an existing room; the conversation and its history stay, and the room notes who joined or left. The lead bot leaves only after you pick another lead. | *Edit room* › *Members* (*Change members* on its *Basics* tab), palette *Room: members* (in an open room; own shortcut in [Settings › Shortcuts](settings.md#shortcuts)) |
 | Quick room | Just pick agents and write; keep it as a named room later. | Top menu › Agents › Rooms › *Quick room*, palette *Quick room* |
 | Room purpose and notes | What the room is for and shared notes (decisions, links, rules) every agent in the room gets with every message. | The notes button in the room's header (shows / hides the panel; *Edit* there), the room's *Edit room* › *Purpose & notes*, palette *Room: purpose and notes* (in an open room; own shortcut in [Settings › Shortcuts](settings.md#shortcuts)) |
 | Who answers | Who answers a message that addresses no agent: *Everyone*, a *Lead bot* that decides whom to hand it to, or the *Automatic router* (Hermes picks from the message). `@name` and `@all` always apply. | *Edit room* › *Who answers*, palette *Room: who answers* (in an open room; own shortcut in [Settings › Shortcuts](settings.md#shortcuts)) |
@@ -393,7 +397,8 @@ speech bubble and answer when you talk to it by name. Guide: [Pet](pet.md).
 
 | Feature | What it is for | Where |
 |---|---|---|
-| Sync between computers | Projects, settings, widgets and layouts follow you to your other computers (GitHub or cloud). | [Settings › Backup & sync](settings.md#backup--sync), palette *Settings › Backup & sync* ([guide](sync.md)) |
+| Sync between computers | Projects, agents, settings, widgets and layouts follow you to your other computers (GitHub or cloud). | [Settings › Backup & sync](settings.md#backup--sync), palette *Settings › Backup & sync* ([guide](sync.md)) |
+| Keep one project or agent here | *Sync with other devices* off keeps a project or an agent only on this computer: the others do not get it and do not see it in their statistics or timeline. | *Edit project* › *Basics* (also when you create a project); an agent in [Hermes › Profiles](hermes.md#profiles) and in the *New profile* wizard ([guide](sync.md#keep-a-project-or-agent-on-one-computer)) |
 | Backups | Daily backups of the app settings and projects (not conversations, not passwords) to this computer, git or a cloud. | [Settings › Backup & sync](settings.md#backup) |
 | Project storage | Each project on this computer, in GitHub or in a cloud folder. | *Edit project* › *Storage* |
 | Automatic deletion | Delete old conversations and archived Kanban cards on a schedule (off by default). | [Settings › Automatic deletion](settings.md#automatic-deletion) |
@@ -404,7 +409,7 @@ The **Hermes** window manages Hermes itself without a terminal. Guide: [Manage H
 
 | Tab | Palette | Guide |
 |---|---|---|
-| Skills, Download skills | *Hermes › Skills*, *Hermes › Download skills* | [Skills](hermes.md#skills) |
+| Skills, Download skills | *Hermes › Skills*, *Hermes › Skills › Skill settings (description length)*, *Hermes › Download skills* | [Skills](hermes.md#skills) |
 | MCP servers | *Hermes › MCP servers* | [MCP servers](hermes.md#mcp-servers) |
 | Plugins | *Hermes › Plugins*, *Plugin settings* | [Plugins](hermes.md#plugins) |
 | Cron jobs | *Hermes › Cron jobs*, *Hermes › New cron job from a template*, *Cron results* | [Cron jobs](hermes.md#cron-jobs) · [Cron results](hermes.md#cron-results) |
@@ -420,18 +425,22 @@ Open the window with `Ctrl+Shift+H`, Top menu › Hermes › *Open management*, 
 Hermes engine stops, Kyllene restarts it by itself and reconnects the conversations; palette *Start again* restarts
 it by hand. After every Hermes update Kyllene checks that everything it uses still works and tells you if not.
 Update, doctor and gateway restart run one at a time: reopening the window shows the action that is running, with
-its log.
+its log. A Hermes update or gateway restart does not interrupt running work: it waits until conversations, cron
+jobs and subagents finish, shows what it waits for, and *Stop all* interrupts them if you do not want to wait.
 
 | Feature | What it is for | Where |
 |---|---|---|
 | Lock a skill | Keep a skill as it is: neither the agent nor the curator changes or archives it; you can still edit it yourself. | The lock in the skill's row, [Hermes › Skills](hermes.md#skills) |
-| Prices of paid MCP tools | Your price per tool and a spend limit per chat: Hermes shows the price when asking for approval and asks before every further paid call once a chat would go over the limit. Needs Hermes 0.23.6 or newer. | [Hermes › MCP servers](hermes.md#mcp-servers) › *Edit* › *Prices and spend limit* |
+| Skill settings | How many characters of each skill's description the model sees in the list of skills (60–1024, default 60): longer helps it pick the right skill but costs tokens in every request. | The gear next to the search in [Hermes › Skills](hermes.md#skills), palette *Hermes › Skills › Skill settings (description length)* |
+| MCP catalog | Servers from the official MCP Registry: search, *Load more*, badges for how a server runs (remote, npm, PyPI, Docker) and an *official* publisher. *Install…* asks for the values the server needs and adds it as untrusted (Hermes asks before each of its tools). Nobody reviews the registry, so install only what you trust. | [Hermes › MCP servers](hermes.md#mcp-servers) › *Catalog* |
+| MCP server state | What Hermes' gateway is doing with each server right now: *Connected* (with its tool count), *Connecting*, *Did not connect*, *Not connected*, *Off*, *Needs sign-in* (with *Log in* in the row). Edits, switching and tool selection apply without restarting the gateway; *Log out* removes a server's stored sign-in. | [Hermes › MCP servers](hermes.md#mcp-servers) › *Connected* |
+| Prices of paid MCP tools | Your price per tool and a spend limit per chat: Hermes shows the price when asking for approval and asks before every further paid call once a chat would go over the limit. | [Hermes › MCP servers](hermes.md#mcp-servers) › *Edit* › *Prices and spend limit* |
 | Update plugins | *Update all* updates every user plugin at once; *Automatic plugin updates* lets Hermes check and install updates in the background. | [Hermes › Plugins](hermes.md#plugins) (*Installed*; the switch in the *Providers* row) |
-| Plugin settings | Edit a plugin's settings like `hermes plugins config`. Needs Hermes 0.23.4 or newer. | *Settings* on the plugin's row, palette *Plugin settings* |
-| Subagents | How delegated sub-agents get their model (*Delegation mode*), and the routes by model or by profile. | [Hermes › Models & providers](hermes.md#models--providers) › *Subagents*, palette *Hermes › Models & providers › Subagents* |
-| Cron results | Finished runs of cron jobs that deliver to *Cron results in Kyllene*, with unread marks; *Continue* carries a result on in a new conversation. Needs Hermes 0.23.6 or newer. | The clock button next to the bell (with the unread count), *Cron results* in a job's detail, palette *Cron results* (own shortcut in [Settings › Shortcuts](settings.md#shortcuts)); [guide](hermes.md#cron-results) |
+| Plugin settings | Edit a plugin's settings like `hermes plugins config`. | *Settings* on the plugin's row, palette *Plugin settings* |
+| Subagents | How delegated sub-agents get their model (*Delegation mode*), and the routes by model or by profile; whether Hermes resumes a subagent that stopped on a failure by itself, and how many steps one subagent may take. | [Hermes › Models & providers](hermes.md#models--providers) › *Subagents*, palette *Hermes › Models & providers › Subagents* |
+| Cron results | Finished runs of cron jobs that deliver to *Cron results in Kyllene*, with unread marks; *Continue* carries a result on in a new conversation. | The clock button next to the bell (with the unread count), *Cron results* in a job's detail, palette *Cron results* (own shortcut in [Settings › Shortcuts](settings.md#shortcuts)); [guide](hermes.md#cron-results) |
 | Stop a cron job | Stop the run that is going on now; the schedule stays. | *Stop* in the job's detail in [Hermes › Cron jobs](hermes.md#cron-jobs), or under the running row in [Overview › Timeline](#overview-today-and-timeline) |
-| Password vault | The logins, cards and addresses Hermes' browser fills in without the model seeing them: list, add, delete; password managers as login sources, unlock, *Lock all*. | [Hermes › Password vault](hermes.md#password-vault), palette *Hermes › Password vault* |
+| Password vault | The logins, cards and addresses Hermes' browser fills in without the model seeing them: list, add, edit, delete; password managers as login sources, unlock, *Lock all*. | [Hermes › Password vault](hermes.md#password-vault), palette *Hermes › Password vault* |
 
 ## Updates, help and first start
 
@@ -442,6 +451,8 @@ its log.
 | Report a bug, suggest an improvement | Forms on GitHub. | Top menu › Help, palette *Help › Report a bug* / *Help › Suggest an improvement* |
 | About | Version and the Hermes versions it was tested with. | Top menu › Help › *About*, palette *About* ([Settings › About](settings.md#about)) |
 | Support development | A tip on Ko-fi, if you like the app. | Top menu › Help › *Support development ☕*, palette *Help › Support development ☕* |
+| Restart and quit | *Restart Kyllene* ends every Kyllene process and starts the app again; *Quit Kyllene* ends it with all its helpers. Optionally, closing the window only hides Kyllene in the tray (a one-time note says so). | Top menu › Help, palette *Restart Kyllene* / *Quit Kyllene*, the tray icon's menu; the tray option in [Settings › Quick capture](settings.md#quick-capture) |
+| Memory watchdog | Kyllene adds up its own memory once a minute; over the limit (2 GB by default) the bell offers *Free memory*: hidden and long unused separate windows close (a conversation goes back into the main window with its unsent text) and caches are trimmed. | The bell, palette *Free memory*; the limit in [Settings › Appearance](settings.md#appearance) |
 | Settings | Everything Kyllene itself remembers; can move into its own window (some tabs then point back to the main window). | The gear in the top bar, `Ctrl+,`, palette *Settings* ([guide](settings.md)) |
 | First-run guide | A welcome window on the first start: checks Hermes, helps you connect a model and create a first project, then a short tour that highlights each part of the window. Every step can be skipped. | Opens by itself on a fresh install; Top menu › Help › *First-run guide*, palette *Help › First-run guide* |
 | First start | Without Hermes, Kyllene offers *Install Hermes Agent*; without a model, *Connect a model*. When Hermes is installed but does not come up, Kyllene tries twice more and then shows *Hermes could not be started* with the details. | Shown by itself ([troubleshooting](README.md#troubleshooting)) |

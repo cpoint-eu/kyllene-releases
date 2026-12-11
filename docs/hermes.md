@@ -37,6 +37,10 @@ Skills are Hermes' procedural memory: a `SKILL.md` with instructions it loads wh
   when to load the skill) and *Instructions*.
 - The **lock** in a skill's row (*Lock skill* / *Unlock skill*) protects it: a locked skill is neither changed nor
   archived by the agent or the curator, stays usable, and you can still edit it yourself.
+- **Skill settings** (the gear next to the search, palette *Hermes › Skills › Skill settings (description length)*):
+  **Description length in the skill list**, how many characters of each skill's description the model sees in the
+  list of available skills (60–1024, **Default (60)**). A longer description helps the model pick the right skill but
+  takes more tokens in every request. It applies to the profile's new conversations.
 
 ## Download skills
 
@@ -55,20 +59,41 @@ MCP servers give Hermes new tools (GitLab, Notion, a database, your own service)
 
 ![Hermes › MCP servers › Tools](../media/docs/hermes-mcp-tools.webp)
 
-- **Connected**: your servers with their type (*stdio* = a local program, *http* = remote) and a switch. Adding,
-  removing or switching off applies within a minute; editing an enabled server needs a gateway restart (Kyllene
-  tells you).
+- **Connected**: your servers with their type (*stdio* = a local program, *http* = remote), a switch and their
+  **Status**, what Hermes' gateway is doing with the server right now: *Connected* (with its number of tools),
+  *Connecting*, *Did not connect* (**Test connection** shows why), *Not connected* (a conversation that uses it
+  connects it), *Off* or *Needs sign-in*. A server that needs sign-in has **Log in** right in its row.
+- Changes apply without restarting the gateway: adding, removing, switching, editing a server and choosing its
+  tools apply right away in open conversations when you confirm it below the server, otherwise Hermes picks them up
+  within a minute.
+- Servers a **plugin** brings are marked *plugin*: you can switch them on or off and choose their tools here; their
+  connection is set by the plugin.
 - **Add server**: *Name*, *Type* (*Remote (URL)* with an address, or *Local program* with a command),
   *Environment variables* (one `NAME=value` per line; keys go to `.env`) and *Login* (*No login*; *API key in header*, a token sent with every request and stored in `.env`; or *OAuth login*,
   where Hermes opens a browser once and you approve access).
-- **Catalog**: ready-made servers (Asana, Airtable, n8n…) with what each needs; most sign in with OAuth.
+- **Catalog**: servers from the official **MCP Registry** (Hermes 1.0 has no catalog of its own). Search it, **Load
+  more**, and see from the badges how each server runs (*remote (URL)*, *npm*, *PyPI*, *Docker*) and whether its
+  publisher is *official* (the namespace matches its website or repository). The detail shows the publisher, website,
+  source code, version and exactly what would run: the command on this computer, or the address Hermes connects to.
+  Anyone can publish in the registry and nobody reviews it, so install only what you trust. **Install…** asks which
+  way to run it (*Run as*) and for the **Values the server needs** (secrets go to Hermes' `.env`) and adds the server
+  as untrusted: Hermes asks before every one of its tools, read-only ones too. An installed server is marked
+  *Installed*. When the registry cannot be loaded, the list saved last time is shown; when nothing matches, **Add
+  server** adds it by hand.
+- **Log in** / **Log out** (OAuth servers): **Log out** (it asks first) deletes Hermes' stored sign-in, like `hermes
+  mcp logout`; the server stays configured and needs **Log in** again. When the running gateway still has the server
+  connected, Kyllene offers to switch it off and disconnect it.
 - **Test connection** connects, lists the tools and disconnects.
 - **Tools**: choose which of the server's tools Hermes may use. Each tool shows its description and roughly how
   many tokens its definition costs in every request, so switching off tools you never use makes every turn cheaper.
   *Allow new server tools automatically*, *Resources* and *Prompts* decide what else the server may add.
 - **Activate in open conversations** connects a new server in conversations that are already open, without
   restarting them (Hermes otherwise picks it up only in new conversations).
-- **Prices and spend limit** (in a server's **Edit**, Hermes 0.23.6 or newer) are for paid tools: a price per tool
+- **Edit** › **Ask before every tool (untrusted server)**: Hermes asks for approval even for read-only tools; servers
+  installed from the MCP Registry start this way. Under **Advanced**: **Use the older MCP protocol (legacy)**, for a
+  server that should ask you to fill in a form but none appears (Hermes 1.0 shows such forms only over the older
+  protocol). An old connection timeout, which Hermes no longer supports, shows there as deprecated and can be removed.
+- **Prices and spend limit** (in a server's **Edit**) are for paid tools: a price per tool
   (a number or a range `min-max`; **Load the server's tools** offers their names), a **Spend limit per chat** and
   the **Price unit** (empty = credits). Hermes shows the price when it asks for approval and, once a chat would go
   over the limit, asks before every further paid call, even on a trusted server. The prices are your own estimates,
@@ -86,7 +111,7 @@ MCP servers give Hermes new tools (GitLab, Notion, a database, your own service)
   (plugins for the official Hermes Desktop app, which do nothing in Kyllene and are hidden by default).
 - A plugin with settings or its own MCP server shows them in its detail; **Activate in open conversations** connects
   it in conversations that are already open.
-- **Settings** on a plugin's row (palette *Plugin settings*, Hermes 0.23.4 or newer) edits the same settings as
+- **Settings** on a plugin's row (palette *Plugin settings*) edits the same settings as
   `hermes plugins config`: the plugin's own fields and the `.env` variables it needs, with where to get them. A plugin
   that does not describe its settings gets a JSON / YAML field; hidden values stay as they are unless you type a new
   one. Changes apply to new conversations.
@@ -127,11 +152,11 @@ and delivers the answer where you choose. Jobs are run by the Hermes **gateway**
 - A job's detail has **Run now**, **Edit**, **Save as template**, **Delete** and its **History**; a click on a run
   opens its output in the right panel. While a run is going on, **Stop** ends it (it asks first); the schedule stays
   and the next run starts as planned. *Stop* is also under a running cron job on the
-  [Timeline](features.md#overview-today-and-timeline). Stopping needs Hermes 0.23 or newer.
+  [Timeline](features.md#overview-today-and-timeline).
 
 ### Cron results
 
-Jobs that deliver to **Cron results in Kyllene** (Hermes 0.23.6 or newer) land in the **Cron results** window: every
+Jobs that deliver to **Cron results in Kyllene** land in the **Cron results** window: every
 run with its job, time, a short preview and an *Unread* mark. Open it with the clock button next to the bell (it
 shows the unread count and appears once there are results), **Cron results** in a job's detail (only that job's
 runs), or the palette *Cron results*.
@@ -155,6 +180,9 @@ Every Hermes profile is an **agent** with its own model, personality, memory, sk
   [Settings › Models](settings.md#models)), whether its gateway runs, its folder, description, **Personality**
   (`SOUL.md`, who the agent is and how it talks), its skills and tool sets with switches, and its own variables
   (`.env`). Changes apply to the profile's new conversations.
+- **Sync** › **Sync with other devices** (every agent but the default one; on by default): off keeps the agent only on
+  this computer, and changes no longer reach your other computers (a copy they already have stays there and stops
+  changing). The **New profile** wizard has the same switch. See [Sync between computers](sync.md#keep-a-project-or-agent-on-one-computer).
 - **Export** saves a profile to an archive (choose settings, skills, memory, cron jobs, code); secret values are
   never put in. **Import** creates a profile from such an archive or from `hermes profile export`.
 - **Agent detail** opens the agent's own window (look, skills, memory, cron, groups); its **Basics** tab has the same
@@ -184,6 +212,9 @@ Who Hermes can talk to, and which model does what.
   `SOUL.md`; list only profiles you trust with that) or *Plugin* (another delegation plugin decides). **New route**
   adds a route with *Name*, *Model*, *Thinking* and *Description*. Routes by model and by profile come with the
   `advanced-delegation` plugin ([Plugins](#plugins)). The mode applies from the next conversation.
+  **Resume subagents automatically after a crash** (off by default): Hermes resumes a subagent that stopped on a
+  failure and lets it carry on with its task, without you, so it spends tokens. **Subagent step limit**: how many
+  steps one subagent may take before it stops (empty = no limit). Both apply to the next subagents.
 
 The main and backup model for new conversations are set in [Settings › Models](settings.md#models).
 
@@ -203,6 +234,8 @@ agent's vault.
 - **Saved items**: each with its kind, name, web address, username, where it is stored and when it was added.
   Passwords, card details and authenticator keys are never shown, only whether they are there. **Delete** removes an
   item from the vault for good (it asks first).
+- **Edit** (items in Hermes' own vault): change the *Name*, the *Web address* and, for a login, set a **New password**
+  (empty keeps the saved one); **Save changes**.
 - **Add**: a *Login* (web address, username or email, password, optional authenticator key for 2FA), a *Payment
   card* or an *Address*; secrets are typed into masked fields and go straight to Hermes. Hermes fills a login only
   into pages of its web address.
@@ -235,15 +268,19 @@ Hermes' logs: the file (`agent.log`, gateway…), minimum level, one part of Her
 - **Hermes**: version, whether an update is available (with what it would bring), how it was installed, the config
   version, its home folder. **Update** runs `hermes update`, **Check** looks for a new version, **Doctor** runs
   `hermes doctor` (config, keys, dependencies, services).
-- **Gateway**: state, mode, running sessions, health. The gateway runs cron jobs, Kanban tasks and messaging bots.
-  **Restart gateway** (`hermes gateway restart`) interrupts the cron jobs, Kanban tasks and bot conversations
-  that are running at that moment. When Hermes was updated but the gateway still runs the previous version, Kyllene
+- **Gateway**: state, mode, running sessions, health. The gateway serves Kyllene's conversations, cron jobs, Kanban
+  tasks and messaging bots. **Restart gateway** (`hermes gateway restart`) disconnects the bots for a moment. When Hermes was updated but the gateway still runs the previous version, Kyllene
   warns (*Hermes is running old code*) and offers **Restart…**; until you restart it, some actions such as switching
   models can fail.
 - **Computer**: machine, CPU, memory, disk, uptime, Python.
 
 On Windows **Update** closes Kyllene: Hermes cannot be updated while Kyllene runs, so a small script updates it
 and starts Kyllene again (a few minutes); the bell then says whether it worked.
+
+**Update** and **Restart gateway** do not interrupt running work: they wait until it finishes (*Waiting for running
+work to finish (2)…*, with what it is: a conversation, a scheduled job, a subagent, a process, and whether it waits
+for your answer) and then carry on by themselves. **Stop all** interrupts that work now (it asks first; unfinished
+answers stay unfinished). The same wait shows in Kyllene's update window when it updates Hermes.
 
 **Update**, **Doctor** and **Restart gateway** run one at a time, with a live log. When you close the window while one
 runs and open it again, it shows that action and its log; another one cannot start until it ends. The same holds for

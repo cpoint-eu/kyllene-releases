@@ -15,6 +15,8 @@ boards, so the same cards are visible in Hermes' terminal and dashboard.
   Kanban task lands there parked: nothing starts it on its own. **To triage** shows only open unassigned cards and
   cards returned from projects.
 - **Kanban** in the left menu opens the boards; the palette has *Kanban: <project>* and *New task in Inbox*.
+- A board reloads by itself when its cards change; the **Reload** arrows in its header reload it by hand and spin
+  until it is loaded.
 
 The header says whether **Hermes runs tasks**: cards are started by the Hermes gateway's dispatcher. If it says
 *tasks will not run*, start the Hermes gateway (`hermes gateway`, or its service) with Kanban dispatch enabled.

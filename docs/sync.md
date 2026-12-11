@@ -16,6 +16,7 @@ cloud drive.
 | Prompt templates, cron job templates | Voice and microphone choices, dictation model |
 | Which projects are deleted (a project deleted on one computer is deleted on the others) | Folders with code projects, servers |
 | What ran on each computer (for the Timeline) | Hermes' own settings, keys and skills |
+| Agents: role, settings, skills, memory (set up on your other computers too) | Projects and agents you keep [on one computer](#keep-a-project-or-agent-on-one-computer) |
 
 A project's **files** sync separately, through the project's own storage (*GitHub (git)* or *Cloud* on its
 *Storage* tab, see [Projects](projects.md#the-project-window)). Hermes itself is not synced: install it on every
@@ -37,6 +38,21 @@ Each computer writes only its own file (`kyllene-sync-<computer>.json`), so two 
 other; for the same setting the newest change wins. **Sync now** syncs at once (pressed while a sync is already running, it runs one more round right after, so a change you
 have just made goes too); *Devices* lists the computers and
 when each last changed something.
+
+## Keep a project or agent on one computer
+
+Every project and agent syncs by default. Switch off **Sync with other devices** to keep one only on this computer:
+
+- **A project**: *Edit project* › *Basics*, or right when you create it. Your other computers drop it from their list
+  (files they already have stay there) and do not see it in their statistics or timeline either. A project stored in
+  the shared projects repository cannot be kept local: switch its storage to *This computer* first.
+- **An agent**: Hermes › Profiles › the agent's **Sync** row, or the **New profile** wizard. Its changes no longer
+  reach your other computers; a copy they already have stays there and stops changing.
+
+A script or an agent that creates a project or a Hermes profile outside the app can ask for the same: before Kyllene
+first sees the item, write `{"sync": false}` to `.kyllene/sync.json` in the project folder, or to
+`kyllene-sync.json` in the profile's folder. Kyllene takes the choice over on its next sync round and moves the file
+to the trash; from then on the switch in the app decides.
 
 ## Widgets from other computers
 

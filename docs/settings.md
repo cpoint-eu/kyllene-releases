@@ -48,7 +48,8 @@ Where new projects go and how they are stored. More about projects: [Projects an
 | **Open the agent's browser by itself** | on | The first time a turn works in a browser, the right panel switches to the agent's browser so you can watch. Off = open it yourself with the globe next to the turn's Activity row or from the palette. |
 | **Separate windows open at once, at most** | 8 | 4, 8 or 16. Each separate window (a conversation, a dialog, a run) uses its own memory; opening one more closes the one you used longest ago, and a conversation goes back into the main window with its unsent text. |
 | **Release the hidden quick-capture form after** | 5 min | 1, 5 or 30 minutes. After sending, the [quick capture](quick-capture.md) form stays loaded so it opens instantly; hidden this long with nothing unsent in it, it is released and the next open takes a moment longer. |
-| **Watch Kyllene's memory, offer to free it from** | 2 GB | *Off*, 1, 1.5, 2 or 3 GB. Once a minute Kyllene adds up the memory of the app and its windows; at the limit the bell offers **Free memory**: hidden and long unused separate windows close (a conversation goes back into the main window with its unsent text) and caches are trimmed, nothing unsent is lost. **Free memory** next to the choice does it now; the line below shows the current use. Also palette *Free memory*. |
+| **Watch Kyllene's memory, free it from** | 2 GB | *Off*, 1, 1.5, 2 or 3 GB. Once a minute Kyllene adds up the memory of the app and its windows. **Free memory** next to the choice frees it now: it trims caches, lightens old messages, closes the hidden quick capture and the separate windows you are not using (a conversation goes back into the main window with its unsent text); nothing unsent is lost. The line below shows the current use. Also palette *Free memory*. |
+| **Free memory automatically** | on | At the limit Kyllene trims caches, lightens old messages and closes the hidden quick capture by itself, without asking. It never closes windows you can see and shows no notice. Off = at the limit the bell offers **Free memory** instead. |
 
 Light/dark mode, the colour scheme, the surface style and the **language** (English / Czech) sit in the
 [status bar](#the-status-bar) at the bottom, so you can switch them without opening Settings.
@@ -92,6 +93,35 @@ composer.
 
 Providers themselves (sign-in, API keys) are connected in **Hermes › Models & providers**, see
 [Manage Hermes](hermes.md#models--providers).
+
+### Newer model versions
+
+Kyllene notices when a newer version of a model you use comes out and offers the switch; it never switches by
+itself. It checks Hermes' model list of your providers and OpenRouter's public catalogue (loaded once a day) and
+offers only a version you can really use: from the same provider, a free model only by a free one, and on OpenRouter
+only a model released later. The bell says *A newer version is available for 1 model* once for each newly found
+version; a click opens the place to act.
+
+- **Favourite models**: in the model chip's favourites and on the **Favorites** tab of **Detailed choice…** a favourite
+  shows *↑ newer: model* with **Replace** (the newer version takes the favourite's place) and **Keep** (stay on this
+  version; that upgrade is not offered again). **Update all (n)** on the **Favorites** tab (or palette *Update
+  favorite models*) opens one dialog for all of them: each favourite with its **Newer version**, plus favourites that
+  are **No longer available → remove** or a **Duplicate snapshot → remove**; untick what you want to keep, then
+  **Apply (n)**.
+- **Agents**: an agent on an older version shows *old model* *↑ newer: model* in **Hermes › Profiles** (Top menu ›
+  Agents › *Manage agents*), in the agent's detail and in the agent pickers. One click on the label or **Replace**
+  switches the agent's main model; **Undo** puts the original back for a while, **Keep this version** keeps this
+  agent on it. The same label sits on the agent's other models: **Backup model** and **Free backup model** above,
+  the model routes in [Hermes › Models & providers › Subagents](hermes.md#models--providers) and the model a cron job
+  is pinned to ([Hermes › Cron jobs](hermes.md#cron-jobs), jobs on this computer).
+- **Update agent models (n)** above the agent list in **Hermes › Profiles** (or palette *Update agent models*)
+  switches many at once: every model on an older version, grouped as **Main model**, **Fallback model**,
+  **Delegation model** and **Cron job models**. Tick them (**Select all** / **Select none**) and **Switch (n)**; the
+  summary shows **Changed (n)**, **Does not hold (n)** and **Failed (n)** with the reason.
+- **Model set elsewhere**: when another configuration sets an agent's model, a switch would not hold. Kyllene reads
+  the model back after every switch; such an agent is marked *⚠ model set elsewhere* with the model you wanted, the one in effect and, when Kyllene can find it, what sets it; it gets no switch offer. **Hide** hides the notice and stops offering that switch.
+- **Agents on your [servers](#servers)**: their Gateway threads are labelled *old model · ↑ model*. It is only a
+  note: Kyllene cannot change a model on a server, do it there.
 
 ## Backup & sync
 
@@ -239,8 +269,8 @@ on). Files that cannot be used are listed with the reason.
 
 Every keyboard shortcut of the app, grouped by where it works. Most are fixed; the dictation keys can be changed
 here (**Change**), the [pet](pet.md#palette-commands-and-shortcuts) commands (choose, show / hide, its own window,
-hatch, line history) and the commands that open a dialog in its own window (Hermes › System, Loops › runs, Kanban,
-hatching a pet, transcribing a recording) get a key of your own here (**Set**), widget shortcuts in the widget's ⋯ › *Widget settings*, the system-wide quick-capture keys in your
+hatch, line history) and the commands that open a dialog in its own window (Hermes › System, Loops › runs, Kanban, tasklists,
+hatching a pet, transcribing a recording) and *Update favorite models* / *Update agent models* get a key of your own here (**Set**), widget shortcuts in the widget's ⋯ › *Widget settings*, the system-wide quick-capture keys in your
 desktop's settings. The full list: [Keyboard shortcuts](shortcuts.md).
 
 ## Servers

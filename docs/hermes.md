@@ -142,7 +142,7 @@ and delivers the answer where you choose. Jobs are run by the Hermes **gateway**
 | **Deliver to** | *Only save (no message)*, a connected messaging platform ([Channels](#channels)), *Cron results in Kyllene* (agent jobs; see [Cron results](#cron-results)) or a *Room*: the result is posted into one of your [rooms](features.md#agents-rooms-and-delegated-agents) as one message labelled with the job's name, and the agents there answer only when it @mentions them. |
 | **Message header** | *Profile default*, *On* (Hermes' heading „Cronjob Response: …“ and a footer on how to manage the job) or *Off* (only the result, clean to read). Applies to this job only. |
 | **New thread for every run** | Only for a job created in a Telegram topic: on, every run opens a new topic instead of posting into the same one. A profile setting: it applies to every such job from its next run on. |
-| **Skills**, **Model**, **Thinking** | What the run loads and which model runs it (empty = Hermes' default). |
+| **Skills**, **Model**, **Thinking** | What the run loads and which model runs it (empty = Hermes' default). A job pinned to a model that has a newer version shows *old model* *↑ newer: model* in its detail, with **Replace** ([newer model versions](settings.md#newer-model-versions)). |
 | **Run the agent** | *Always*, *When a script changes* or *When a URL changes*: the cheap check runs on schedule without a model and the agent runs only once the output changes. The cheapest way to watch something. |
 | **Folder**, **Runs** | The working folder of the run, and how many runs before the job stops (empty = keep running). |
 | **Missed runs** | What happens with runs missed while the computer was off: *Default* (Hermes decides: a repeating job usually runs once, a one-time job is skipped), *Run once* (one run for all it missed, then back to the schedule) or *Skip* (wait for the next scheduled time). |
@@ -183,6 +183,12 @@ Every Hermes profile is an **agent** with its own model, personality, memory, sk
 - **Sync** › **Sync with other devices** (every agent but the default one; on by default): off keeps the agent only on
   this computer, and changes no longer reach your other computers (a copy they already have stays there and stops
   changing). The **New profile** wizard has the same switch. See [Sync between computers](sync.md#keep-a-project-or-agent-on-one-computer).
+- **Newer model versions**: a profile whose model has a newer version shows *old model* *↑ newer: model* in the list
+  and in its detail; one click (the label or **Replace**) switches it, **Undo** puts the old model back, **Keep this
+  version** keeps it. **Update agent models (n)** above the list switches many agents at once (main, backup,
+  delegation and cron job models), also from the palette (*Update agent models*). A profile whose model another
+  configuration sets is marked *model set elsewhere* instead. Details: [Settings › Models › Newer model
+  versions](settings.md#newer-model-versions).
 - **Export** saves a profile to an archive (choose settings, skills, memory, cron jobs, code); secret values are
   never put in. **Import** creates a profile from such an archive or from `hermes profile export`.
 - **Agent detail** opens the agent's own window (look, skills, memory, cron, groups); its **Basics** tab has the same
@@ -215,6 +221,8 @@ Who Hermes can talk to, and which model does what.
   **Resume subagents automatically after a crash** (off by default): Hermes resumes a subagent that stopped on a
   failure and lets it carry on with its task, without you, so it spends tokens. **Subagent step limit**: how many
   steps one subagent may take before it stops (empty = no limit). Both apply to the next subagents.
+  A model route on an older model version shows *old model* *↑ newer: model* with **Replace**
+  ([newer model versions](settings.md#newer-model-versions)).
 
 The main and backup model for new conversations are set in [Settings › Models](settings.md#models).
 
@@ -292,7 +300,9 @@ offers **Show the window**. ✕ closes only the window and the action goes on; w
 System: done* (or *failed*). **Back to the main window** in the window's header returns it.
 
 Kyllene checks itself after every Hermes update and tells you if something it uses changed. The Hermes versions a
-Kyllene release was tested with are in [Settings › About](settings.md#about).
+Kyllene release was tested with are in [Settings › About](settings.md#about). In the released app a newer Hermes does
+not ring the bell: Kyllene updates Hermes together with its own update once a release is tested with it (updating by
+hand may break something). The *System* tab still shows that a newer Hermes exists, and **Update** stays available.
 
 ## Config
 

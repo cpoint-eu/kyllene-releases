@@ -79,6 +79,19 @@ agent can read and edit it too, for example tick items off while it works.
 - **Archive** moves a tasklist to `tasks/archive/` (out of the lists, restorable any time).
 - The keyboard inside the editor: [Keyboard shortcuts](shortcuts.md#text-editor-tasklists).
 
+## Tasklists in their own window
+
+**Open in a new window** (the window icon in the tasklist's header, Project › *Tasklists*) or `Ctrl+K` › *Tasklist in
+a new window…* (the project you are in, or the one of the active conversation) moves a project's tasklists into a
+window of their own, for example on a second monitor. In the window you tick, edit, add and archive tasks, *Send to
+Kanban*, *Process with AI* and *Export…* as usual; *Ask AI…* and handing a task to Claude Code, Codex or a Hermes
+agent are done in the main window.
+
+There is one tasklist window. Opening a tasklist from anywhere else (*Tasklists* in the project's menu, a search hit,
+the bell) while it is open switches the window to it and brings it up. `Esc` does not close the window, ✕ closes only
+the window, and **Back to the main window** in its header shows the same tasklist in Project › *Tasklists*. The window
+does not reopen after a restart. Projects on a server have no tasklist window.
+
 ## Move, archive and delete
 
 - Drag a conversation onto a project (or *Move to project*) to move it in; drop it on *No project* to take it out.

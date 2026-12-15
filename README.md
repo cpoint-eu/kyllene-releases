@@ -85,8 +85,9 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - **Activity panel** shows every tool call as it happens: what ran, how long it took, what it returned.
 - The agent asks with **clickable choices**; risky commands wait for your OK; file writes can be reviewed as a diff.
 - **Many conversations at once**: tabs, a grid, free windows, or a conversation in its own window. Each tab shows
-  whether its conversation is working, finished while you looked elsewhere, or waits for your answer or approval.
-- **Dialogs in their own window**: move Kanban, Settings, Hermes › System, a model comparison, a pet hatch and more
+  whether its conversation is working (also while its subagents or background processes still run), finished while
+  you looked elsewhere, or waits for your answer or approval.
+- **Dialogs in their own window**: move Kanban, tasklists, Settings, Hermes › System, a model comparison, a pet hatch and more
   out of the main window (onto a second monitor, say); the work keeps running and the bell tells you when it is done.
 - **Search everything** with `Ctrl+K`: conversations, projects, files, tasklists and every command.
 - **Quick capture**: a global shortcut takes a screenshot, you add a question, the answer appears in a small window.
@@ -110,11 +111,14 @@ The highlights below; every feature with where to find it: **[Everything in Kyll
 - Benchmark classes and favourites; switch the model of a running conversation in one click.
 - **Compare**: send one prompt to two models side by side and continue with the winner.
 - **Check backup models** before you need them: a verdict per model, optionally with a live test request.
+- **Newer model versions**: when a newer version of a model you use comes out, favourites and agents get a label
+  with one-click *Replace* (for an agent also *Undo*), or update them all in one dialog. Only versions you can really use are offered.
 
 ### Projects and tasks
 
 - A project = a folder with its conversations, files (with previews), an **outputs gallery** of everything the agents made, and a **git panel** (diff, commit message written by AI, every write confirmed first).
-- **Tasklists** in plain Markdown: the agent ticks items off while it works; you edit them like a document.
+- **Tasklists** in plain Markdown: the agent ticks items off while it works; you edit them like a document, also in
+  a window of their own on a second monitor.
 - **Ask AI on any task**: split it into subtasks, rephrase or estimate; edits land in the file, with Undo.
 - **Kanban**: hand cards to agents; they run in the background, ask when they are stuck, and you review the result. Watch any run live in its own window.
 - **Focus mode** hides everything outside the current project and mutes its notifications.

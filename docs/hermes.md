@@ -282,8 +282,12 @@ Hermes' logs: the file (`agent.log`, gateway…), minimum level, one part of Her
   models can fail.
 - **Computer**: machine, CPU, memory, disk, uptime, Python.
 
+While **Update** runs, a progress bar above the log shows the current step (downloading, dependencies, building,
+skills, settings) and the latest line of the output.
+
 On Windows **Update** closes Kyllene: Hermes cannot be updated while Kyllene runs, so a small script updates it
-and starts Kyllene again (a few minutes); the bell then says whether it worked.
+and starts Kyllene again (a few minutes). A small *Hermes Agent update* window shows the progress meanwhile; if the
+update fails, it shows the error code and where the log is. The bell then says whether it worked.
 
 **Update** and **Restart gateway** do not interrupt running work: they wait until it finishes (*Waiting for running
 work to finish (2)…*, with what it is: a conversation, a scheduled job, a subagent, a process, and whether it waits
